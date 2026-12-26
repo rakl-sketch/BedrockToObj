@@ -22,6 +22,12 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 
+configurations.configureEach {
+    resolutionStrategy {
+        force("com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava")
+    }
+}
+
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.2")
